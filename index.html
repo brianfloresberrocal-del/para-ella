@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL_ACCESS</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #20C20E;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #terminal { width: 85%; z-index: 5; }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #20C20E;
+            color: #20C20E;
+            font-family: inherit;
+            font-size: 1.2rem;
+            outline: none;
+            width: 100px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* ESTILO DEL BOTÓN */
+        .btn-access {
+            background: transparent;
+            color: #20C20E;
+            border: 1px solid #20C20E;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .btn-access:active {
+            background: #20C20E;
+            color: #0a0a0a;
+        }
+
+        #story { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div id="terminal">
+    <div id="output">
+        <p>[SISTEMA INICIADO]</p>
+        <p>> DISPOSITIVO: IPHONE_DE_TAMARA</p>
+        <p>> ESTADO: ENCRIPTADO</p>
+        <p>> POR FAVOR, INGRESE TOKEN (1109):</p>
+    </div>
+
+    <div id="login-area" style="text-align: center;">
+        <input type="tel" id="token" maxlength="4" placeholder="****"><br>
+        <button class="btn-access" onclick="validar()">Ejecutar Acceso</button>
+    </div>
+
+    <div id="story"></div>
+</div>
+
+<script>
+    const input = document.getElementById('token');
+    const story = document.getElementById('story');
+    const loginArea = document.getElementById('login-area');
+    
+    const CLAVE = "1109"; 
+    const FINAL_URL = "https://youtu.be/yKNxeF4KMsY?si=2w45Fd_3W8y9C0Ll"; 
+    let ejecutando = false;
+
+    function validar() {
+        if(input.value === CLAVE) {
+            runSequence();
+        } else {
+            alert("ACCESO DENEGADO");
+            input.value = "";
+        }
+    }
+
+    async function runSequence() {
+        if (ejecutando) return;
+        ejecutando = true;
+
+        loginArea.style.display = 'none';
+        
+        await type("> Verificando identidad...");
+        await type("> Identidad confirmada: La mujer más linda del mundo.");
+        await type("> Descifrando mensaje oculto...");
+        await type("------------------------------------");
+        await type("> Hola amor, quería recordarte que eres mi persona favorita.");
+        await type("> Gracias por cada momento juntos.");
+        await type("> Enviando a zona segura...");
+        
+        setTimeout(() => {
+            window.location.href = FINAL_URL;
+        }, 2500);
+    }
+
+    async function type(text) {
+        const p = document.createElement('p');
+        story.appendChild(p);
+        for(let char of text) {
+            p.textContent += char;
+            await new Promise(r => setTimeout(r, 45));
+        }
+    }
+</script>
+
+</body>
+</html>
